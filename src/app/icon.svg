@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#09090B" />
+  <radialGradient id="g" cx="50%" cy="15%" r="85%">
+    <stop offset="0%" stop-color="#96C7FF" stop-opacity="0.4" />
+    <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+  </radialGradient>
+  <rect width="64" height="64" rx="16" fill="url(#g)" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="monospace"
+    font-size="28"
+    font-weight="600"
+  >
+    EG
+  </text>
+</svg>
