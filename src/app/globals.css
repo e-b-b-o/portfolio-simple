@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #ffffff;
+  --bg-muted: #f4f4f5;
+  --bg-dark: #000000;
+  --ink-primary: #18181b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #52525b;
+  --ink-subtle: #71717a;
+  --ink-faint: #a1a1aa;
+  --border-subtle: #e4e4e7;
+  --accent-blue: #2563eb;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: #000000;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-general-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Exact atmospheric radial dome from the live reference */
+.hero-aurora-dome {
+  background: radial-gradient(
+    148.37% 520.04% at 51.13% -444.44%,
+    #ffffff 86.57%,
+    #fdfeff 88.36%,
+    #edf4fc 89.21%,
+    #e0e9f3 89.83%,
+    #c3d5e3 90.61%,
+    #a0bbd0 91.34%,
+    #769dbb 91.96%,
+    #22608d 92.97%,
+    #064978 93.37%,
+    #004070 93.54%,
+    #00315d 93.99%,
+    #03111e 96.46%,
+    #010509 97.81%,
+    #000000 98.88% 100%
+  );
+}
+
+.hero-aurora-side-tint {
+  background: radial-gradient(
+    148.37% 520.04% at 51.13% -444.44%,
+    #ffffff 86.57% 86.73%,
+    #fdfeff 87.41%,
+    #f2f8fe 87.69%,
+    #e0edfc 88.14%,
+    #d7e0eb 88.93%,
+    #cfdae1 89.43%,
+    #b7c6d3 90.5%,
+    #a0b2c4 91.23%,
+    #7993aa 92.07%,
+    #496a88 92.92%,
+    #133555 93.99%,
+    #062644 94.44%,
+    #031b33 95.17%,
+    #030f1a 96.68%,
+    #010409 98.26%,
+    #000000 99.66% 100%
+  );
+  -webkit-mask: linear-gradient(90deg, #000 4.43%, transparent 30.28% 71.98%, #000 97.84%);
+  mask: linear-gradient(90deg, #000 4.43%, transparent 30.28% 71.98%, #000 97.84%);
+}
+
+.hero-title-fade {
+  background-image: radial-gradient(
+    92% 72% at 50% 34%,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.92) 44%,
+    rgba(255, 255, 255, 0.16) 80%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.noise-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+  opacity: 0.08;
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise-delayed {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+/* Reference section typography helpers */
+.ref-section-title {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  line-height: 1.15;
+}
+
+.ref-display-h1 {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.ref-service-title {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
