@@ -18,7 +18,8 @@ export function SmoothScroll() {
       window.matchMedia('(pointer: coarse)').matches;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches || isMobileOrTouch()) return;
+    const mqSmallViewport = window.matchMedia('(max-width: 767px)');
+    const mqCoarsePointer = window.matchMedia('(pointer: coarse)');
 
     let currentY = window.scrollY;
     let targetY = window.scrollY;
@@ -111,7 +112,7 @@ export function SmoothScroll() {
     };
 
     const onAnchorClick = (e: MouseEvent) => {
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || reducedMotion.matches || isMobileOrTouch()) return;
       const target = e.target as HTMLElement | null;
       const link = target?.closest('a[href*="#"]') as HTMLAnchorElement | null;
       if (!link) return;
@@ -140,8 +141,11 @@ export function SmoothScroll() {
     window.addEventListener('scroll', onScrollSync, { passive: true });
     window.addEventListener('popstate', stopLoop);
     window.addEventListener('touchstart', stopLoop, { passive: true });
+    window.addEventListener('resize', stopLoop, { passive: true });
     document.addEventListener('click', onAnchorClick);
     reducedMotion.addEventListener('change', stopLoop);
+    mqSmallViewport.addEventListener('change', stopLoop);
+    mqCoarsePointer.addEventListener('change', stopLoop);
 
     return () => {
       stopLoop();
@@ -149,8 +153,11 @@ export function SmoothScroll() {
       window.removeEventListener('scroll', onScrollSync);
       window.removeEventListener('popstate', stopLoop);
       window.removeEventListener('touchstart', stopLoop);
+      window.removeEventListener('resize', stopLoop);
       document.removeEventListener('click', onAnchorClick);
       reducedMotion.removeEventListener('change', stopLoop);
+      mqSmallViewport.removeEventListener('change', stopLoop);
+      mqCoarsePointer.removeEventListener('change', stopLoop);
     };
   }, []);
 
