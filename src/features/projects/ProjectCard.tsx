@@ -36,15 +36,15 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </span>
         </div>
 
-        {/* Project Showcase Image (1.62:1 aspect ratio) with Blob Reveal & 1.04 Hover Zoom */}
+        {/* Project Showcase Image (1.62:1 aspect ratio) with Organic Blob Reveal & 1.04 Hover Zoom */}
         <OriginTrackLink
           href={`/projects/${project.slug}`}
           storageKey="projects_origin"
           aria-label={`Inspect ${project.title} case study`}
-          className="relative block mx-2 aspect-[1.62] rounded-[10px] overflow-hidden bg-[#e4e4e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
+          className="relative block mx-2 aspect-[1.62] rounded-[10px] overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
         >
           <BlobImageReveal className="w-full h-full" delay={(index % 2) * 0.08}>
-            <div className="relative w-full h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+            <div className="relative w-full h-full transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
               <Image
                 src={project.image}
                 alt={project.imageAlt}
@@ -84,20 +84,20 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} GitHub repository`}
                 className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#52525b] hover:text-[#18181b] transition-colors"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
                 Code
+                <span className="sr-only"> ({project.title} GitHub repository)</span>
               </a>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} live demo`}
                 className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#18181b] hover:text-[#2563eb] transition-colors"
               >
                 Live
+                <span className="sr-only"> ({project.title} live demo)</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
