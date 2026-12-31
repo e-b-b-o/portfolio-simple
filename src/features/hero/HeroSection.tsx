@@ -27,15 +27,26 @@ export function HeroSection() {
 
   const smoothProgress = useSpring(scrollYProgress, HERO_PARALLAX_SPRING);
 
-  const nameY = useTransform(smoothProgress, [0, 1], [0, 234]);
-  const nameRotateX = useTransform(smoothProgress, [0, 1], [0, -90]);
-  const nameScale = useTransform(smoothProgress, [0, 1], [1, 1.2]);
-  const nameOpacity = useTransform(smoothProgress, [0, 1], [1, 0.3]);
+  const nameY = useTransform(smoothProgress, [0, 1], [0, 148]);
+  const nameRotateX = useTransform(smoothProgress, [0, 0.85], [0, -82]);
+  const nameScale = useTransform(smoothProgress, [0, 1], [1, 1.16]);
+  const nameOpacity = useTransform(smoothProgress, [0, 0.72, 1], [1, 0, 0]);
+
+  // Snap hero parallax cleanly to resting pose if viewport is resized back to top
+  React.useEffect(() => {
+    const syncAtRest = () => {
+      if (window.scrollY <= 2) {
+        smoothProgress.jump(0);
+      }
+    };
+    window.addEventListener('resize', syncAtRest, { passive: true });
+    return () => window.removeEventListener('resize', syncAtRest);
+  }, [smoothProgress]);
 
   return (
     <header
       ref={heroRef}
-      className="relative flex flex-col items-center justify-between min-h-[640px] h-[100svh] w-full overflow-hidden bg-black text-white pt-[18vh] min-[380px]:pt-[20vh] min-[768px]:pt-[31vh] min-[810px]:pt-[12vh] min-[1440px]:pt-[13.5vh] pb-[32vh] min-[380px]:pb-[36vh] min-[768px]:pb-[28vh] min-[810px]:pb-[24.5vh] min-[1920px]:pb-[26.5vh] px-4 md:px-5"
+      className="relative flex flex-col items-center justify-start min-h-[100svh] w-full overflow-hidden bg-black text-white pt-[clamp(110px,24.5svh,245px)] min-[810px]:pt-[clamp(96px,18svh,196px)] pb-[clamp(56px,10svh,110px)] px-4 md:px-5"
     >
       {/* Top Atmospheric Radial Dome */}
       <div
@@ -69,8 +80,10 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={REF_SPRING}
         >
-          <h1 className="font-sans font-medium text-[28.5vw] min-[768px]:text-[28vw] min-[1024px]:text-[22.8vw] leading-[1.04] tracking-[-0.06em] text-center hero-title-fade select-none px-2 whitespace-nowrap">
-            {SITE_CONFIG.shortName}
+          <h1 className="font-sans font-medium text-[clamp(86px,29vw,166px)] min-[810px]:text-[clamp(150px,20.5vw,388px)] leading-[1.0] tracking-[-0.045em] text-center select-none whitespace-nowrap">
+            <span className="hero-title-fade inline-block">
+              {SITE_CONFIG.shortName}
+            </span>
             <span className="sr-only">
               {' '}
               Getachew — Full-Stack Developer &amp; Software Engineering Student
@@ -84,7 +97,7 @@ export function HeroSection() {
         initial={prefersReduced ? false : { opacity: 0.14, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...REF_SPRING, delay: 0.2 }}
-        className="relative z-10 flex flex-col items-center text-center gap-6 w-full max-w-[344px] min-[810px]:max-w-[560px]"
+        className="relative z-10 mt-[clamp(44px,14.5svh,136px)] min-[810px]:mt-[clamp(48px,10.8svh,118px)] flex flex-col items-center text-center gap-6 sm:gap-7 w-full max-w-[356px] min-[810px]:max-w-[560px]"
       >
         <p className="font-mono text-[20px] min-[810px]:text-[28px] font-medium leading-[1.3] tracking-[-0.06em] text-white">
           Full-stack developer building modern, AI-powered web applications
@@ -95,7 +108,7 @@ export function HeroSection() {
             href="/contact"
             variant="light"
             size="md"
-            className="min-w-0 min-[360px]:min-w-[140px] px-3 min-[360px]:px-4 text-[13px] min-[360px]:text-[14px]"
+            className="min-w-0 min-[360px]:min-w-[146px] min-[810px]:min-w-[148px] h-9 min-[810px]:h-[38px] px-3 min-[360px]:px-4 text-[13px] min-[360px]:text-[14px]"
             icon={<Mail className="w-3.5 h-3.5 text-[#18181b]" aria-hidden="true" />}
           >
             Get in touch
@@ -104,7 +117,7 @@ export function HeroSection() {
             href="/#projects"
             variant="ghost-dark"
             size="md"
-            className="min-w-0 min-[360px]:min-w-[140px] px-3 min-[360px]:px-4 text-[13px] min-[360px]:text-[14px]"
+            className="min-w-0 min-[360px]:min-w-[146px] min-[810px]:min-w-[148px] h-9 min-[810px]:h-[38px] px-3 min-[360px]:px-4 text-[13px] min-[360px]:text-[14px]"
             icon={<Zap className="w-3.5 h-3.5 text-white" aria-hidden="true" />}
           >
             See my work
