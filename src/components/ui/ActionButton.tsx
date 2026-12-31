@@ -45,7 +45,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: 'h-8 px-3 text-[12px] rounded-[8px] gap-1.5',
-  md: 'h-9 px-4 text-[13px] rounded-[8px] gap-1.5',
+  md: 'h-9 px-4 text-[14px] rounded-[8px] gap-1.5',
   lg: 'h-12 px-6 text-[14px] rounded-[12px] gap-2',
 };
 
@@ -166,7 +166,7 @@ export function ActionButton(props: ActionButtonProps) {
     } = props;
 
     const classes = cn(
-      'group/btn inline-flex items-center justify-center font-mono font-semibold tracking-normal transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] select-none whitespace-nowrap outline-none',
+      'group/btn inline-flex items-center justify-center font-mono font-medium tracking-normal transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] select-none whitespace-nowrap outline-none',
       VARIANT_CLASSES[variant],
       SIZE_CLASSES[size],
       className
@@ -227,7 +227,7 @@ export function ActionButton(props: ActionButtonProps) {
   } = props;
 
   const classes = cn(
-    'group/btn inline-flex items-center justify-center font-mono font-semibold tracking-normal transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] select-none whitespace-nowrap outline-none',
+    'group/btn inline-flex items-center justify-center font-mono font-medium tracking-normal transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] select-none whitespace-nowrap outline-none',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     disabled && 'opacity-50 cursor-not-allowed',
