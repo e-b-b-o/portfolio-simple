@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Mail } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/site';
 import { ActionButton } from '@/components/ui/ActionButton';
+import { Reveal } from '@/components/animations/Reveal';
 
 const SECTION_LINKS = [
   { label: 'PROJECTS', href: '/#projects' },
@@ -21,42 +22,47 @@ const PAGE_LINKS = [
 ];
 
 /**
- * Reference-matched dark Footer + CTA section featuring the rotated bottom
- * atmospheric dome radial glow positioned cleanly below all link columns for high contrast.
+ * Reference-matched full-screen dark Footer + CTA section:
+ * - Fills a full viewport height (min-h-[100svh]) matching reference Footer+CTA
+ * - Full-height rotated radial atmospheric dome rising across the lower horizon
+ * - CTA centered in the upper dark region (120px top offset on desktop), followed by
+ *   the identity & 3 link columns above the luminous horizon glow
  */
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-black text-white pt-24 md:pt-[120px] pb-44 md:pb-56 px-4 md:px-5">
-      {/* Rotated atmospheric radial dome rising cleanly along bottom horizon */}
+    <footer className="relative overflow-hidden bg-black text-white min-h-[100svh] flex flex-col pt-20 md:pt-[120px] pb-32 md:pb-12 px-4 md:px-5">
+      {/* Full-height rotated atmospheric radial dome matching reference Footer+CTA; positioned slightly lower on <md so mobile link text remains over rich dark cobalt */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-24 md:-bottom-32 h-[420px] md:h-[480px] overflow-hidden"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -inset-x-[25%] md:-inset-x-[10%] xl:-inset-x-[0.5%] inset-y-0 rotate-180">
+        <div className="absolute -bottom-16 md:-top-[0.5%] -left-[25%] md:-left-[10%] xl:-left-[0.5%] w-[150%] md:w-[120%] xl:w-[101%] h-[78%] md:h-[101%] rotate-180">
           <div className="hero-aurora-dome absolute inset-0" />
           <div className="hero-aurora-side-tint absolute inset-0" />
         </div>
         <div className="noise-grain absolute inset-0" />
       </div>
 
-      <div className="relative z-10 max-w-[1200px] mx-auto flex flex-col">
+      <div className="relative z-10 max-w-[1200px] w-full mx-auto flex flex-col gap-12 sm:gap-16 md:gap-[96px]">
         {/* Top Centered CTA */}
-        <div className="flex flex-col items-center text-center gap-7 pt-4 pb-20 md:pb-24">
-          <h2 className="ref-display-h1 text-[34px] sm:text-[44px] md:text-[56px] text-white max-w-[590px]">
-            Have a project in mind? Let&apos;s talk
-          </h2>
-          <ActionButton
-            href="/contact"
-            variant="light"
-            size="lg"
-            icon={<Mail className="w-4 h-4 text-[#18181b]" aria-hidden="true" />}
-          >
-            Get in touch
-          </ActionButton>
-        </div>
+        <Reveal>
+          <div className="flex flex-col items-center text-center gap-7">
+            <h2 className="ref-display-h1 text-[34px] sm:text-[44px] md:text-[56px] text-white max-w-[590px]">
+              Have a project in mind? Let&apos;s talk
+            </h2>
+            <ActionButton
+              href="/contact"
+              variant="light"
+              size="lg"
+              icon={<Mail className="w-4 h-4 text-[#18181b]" aria-hidden="true" />}
+            >
+              Get in touch
+            </ActionButton>
+          </div>
+        </Reveal>
 
-        {/* Bottom Identity & Link Columns sitting cleanly above the bright dome core */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 pt-6">
+        {/* Bottom Identity & Link Columns positioned cleanly in mid-footer above glow peak */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           <div className="md:col-span-5 flex flex-col items-start gap-4">
             <Link
               href="/"
