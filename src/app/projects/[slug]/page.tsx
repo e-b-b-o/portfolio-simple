@@ -42,7 +42,7 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   return (
-    <div className="bg-white pt-28 md:pt-36 pb-24 px-4 md:px-5">
+    <div className="bg-[#f4f4f5] pt-28 min-[810px]:pt-[160px] pb-20 min-[810px]:pb-[120px] px-4 md:px-5">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Sticky Left Column matching reference case-study detail layout */}
         <aside className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-6">
@@ -96,8 +96,9 @@ export default async function ProjectDetailPage({
             <ActionButton
               href={project.githubUrl}
               external
-              variant="secondary"
+              variant="light"
               size="md"
+              className="bg-white"
               icon={<Github className="w-3.5 h-3.5" aria-hidden="true" />}
             >
               GitHub
@@ -107,17 +108,19 @@ export default async function ProjectDetailPage({
 
         {/* Right Column Showcase & Engineering Breakdown scrolling next to sticky sidebar */}
         <div className="lg:col-span-8 flex flex-col gap-10">
-          <div className="relative w-full aspect-[1.62] rounded-[16px] overflow-hidden bg-[#f4f4f5] border border-[#e4e4e7]">
-            <BlobImageReveal className="w-full h-full">
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1023px) 100vw, 780px"
-                className="object-cover"
-              />
-            </BlobImageReveal>
+          <div className="relative w-full aspect-[1.62] rounded-[16px] overflow-hidden bg-white p-1.5 border border-[#e4e4e7]/70">
+            <div className="relative w-full h-full rounded-[12px] overflow-hidden bg-white">
+              <BlobImageReveal className="w-full h-full">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 780px"
+                  className="object-cover"
+                />
+              </BlobImageReveal>
+            </div>
           </div>
 
           <Reveal>
@@ -151,7 +154,7 @@ export default async function ProjectDetailPage({
                 {project.features.map((feat) => (
                   <li
                     key={feat}
-                    className="bg-[#f4f4f5] rounded-[12px] p-4 flex items-start gap-3 font-sans text-[15px] leading-[1.55] text-[#18181b]"
+                    className="bg-white rounded-[12px] p-4 flex items-start gap-3 font-sans text-[15px] leading-[1.55] text-[#18181b]"
                   >
                     <Check className="w-4 h-4 text-[#2563eb] mt-1 shrink-0" aria-hidden="true" />
                     <span>{feat}</span>
@@ -192,7 +195,7 @@ export default async function ProjectDetailPage({
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono text-[12px] font-medium text-[#18181b] bg-[#f4f4f5] border border-[#e4e4e7] rounded-[8px] px-3 py-1"
+                    className="font-mono text-[12px] font-medium text-[#18181b] bg-white border border-[#e4e4e7] rounded-[8px] px-3 py-1"
                   >
                     {tech}
                   </span>
