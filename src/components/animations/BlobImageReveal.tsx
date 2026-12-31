@@ -11,30 +11,33 @@ interface BlobImageRevealProps {
 }
 
 /**
- * Generates an SVG even-odd overlay path:
- * - Outer square extends across [-2500, 2600] so even at initial scale (0.16)
- *   the solid white veil covers 100% of the card frame edges cleanly.
- * - Inner 8-lobe organic wavy contour centered at (50, 50) acts as the cutout
- *   that expands smoothly via GPU transform (scale + slight rotation) on viewport enter.
+ * Generates an SVG even-odd overlay path matching the card's 1.62:1 landscape aspect:
+ * - Outer square extends across [-2500, 2700] so even at initial scale (0.04)
+ *   the solid white veil covers 100% of the card frame cleanly.
+ * - Inner horizontal wavy contour centered at (81, 50) mirrors the reference's
+ *   organic multi-lobe bloom as it opens outward via GPU scale + rotation.
  */
 function buildDonutBlobPath(): string {
-  const outer = 'M -2500 -2500 H 2600 V 2600 H -2500 Z';
-  const cx = 50;
+  const outer = 'M -2500 -2500 H 2700 V 2700 H -2500 Z';
+  const cx = 81;
   const cy = 50;
   const count = 8;
-  const wobble = [0.88, 1.12, 0.92, 1.14, 0.86, 1.1, 0.94, 1.08];
-  const baseRadius = 42;
+  const wobbleX = [1.14, 0.88, 0.96, 0.86, 1.16, 0.9, 0.98, 0.86];
+  const wobbleY = [0.88, 1.12, 0.82, 1.14, 0.9, 1.1, 0.84, 1.12];
+  const rxBase = 52;
+  const ryBase = 34;
   const pts: Array<{ x: number; y: number; tx: number; ty: number }> = [];
 
   for (let i = 0; i < count; i += 1) {
     // Wind counter-clockwise inside evenodd outer rect
     const theta = -(i / count) * Math.PI * 2;
-    const r = baseRadius * (wobble[i] ?? 1);
+    const rx = rxBase * (wobbleX[i] ?? 1);
+    const ry = ryBase * (wobbleY[i] ?? 1);
     pts.push({
-      x: cx + Math.cos(theta) * r,
-      y: cy + Math.sin(theta) * r,
-      tx: Math.sin(theta) * r * 0.265,
-      ty: -Math.cos(theta) * r * 0.265,
+      x: cx + Math.cos(theta) * rx,
+      y: cy + Math.sin(theta) * ry,
+      tx: Math.sin(theta) * rx * 0.275,
+      ty: -Math.cos(theta) * ry * 0.275,
     });
   }
 
@@ -55,46 +58,86 @@ const DONUT_BLOB_PATH = buildDonutBlobPath();
 
 /**
  * GPU-composited reproduction of the reference's organic Blob Image Reveal:
- * Expands a wavy center cutout through a white veil using CSS scale + rotation
- * (100% immune to Chromium SVG clipPath repaint stalls), then cleanly unmounts the veil.
+ * - Waits until ~28% of the card enters the viewport before blooming cleanly from center
+ * - Traces a landscape organic wavy contour across ~1.05s with subtle inner image settling
+ * - Resets only when scrolled completely off-screen so re-scrolling replays like the reference
  */
 export function BlobImageReveal({ children, className, delay = 0 }: BlobImageRevealProps) {
   const prefersReduced = useReducedMotion();
-  const [revealed, setRevealed] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [inView, setInView] = React.useState(false);
+  const [veilCleared, setVeilCleared] = React.useState(false);
+
+  React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el || prefersReduced) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.intersectionRatio >= 0.28) {
+            setInView(true);
+          } else if (!entry.isIntersecting && entry.intersectionRatio === 0) {
+            setInView(false);
+            setVeilCleared(false);
+          }
+        }
+      },
+      { threshold: [0, 0.28] }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
   }
 
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-white ${className ?? ''}`}>
+    <div
+      ref={containerRef}
+      className={`relative w-full h-full overflow-hidden bg-white ${className ?? ''}`}
+    >
       <motion.div
         initial={{ scale: 1.07 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.14 }}
-        transition={{ duration: 0.9, delay, ease: IMAGE_HOVER_EASE }}
+        animate={inView ? { scale: 1 } : { scale: 1.07 }}
+        transition={{
+          duration: inView ? 1.12 : 0.01,
+          delay: inView ? delay : 0,
+          ease: IMAGE_HOVER_EASE,
+        }}
         className="w-full h-full will-change-transform"
       >
         {children}
       </motion.div>
 
-      {!revealed ? (
+      {!veilCleared ? (
         <motion.div
           aria-hidden="true"
-          initial={{ scale: 0.16, rotate: -12 }}
-          whileInView={{ scale: [0.16, 1.05, 3.1], rotate: [-12, 8, 0] }}
-          viewport={{ once: true, amount: 0.14 }}
-          transition={{
-            duration: 0.9,
-            times: [0, 0.45, 1],
-            delay,
-            ease: IMAGE_HOVER_EASE,
+          initial={{ scale: 0.04, rotate: -10 }}
+          animate={
+            inView
+              ? { scale: [0.04, 0.48, 1.08, 2.85], rotate: [-10, 4, -2, 0] }
+              : { scale: 0.04, rotate: -10 }
+          }
+          transition={
+            inView
+              ? {
+                  duration: 1.05,
+                  times: [0, 0.34, 0.68, 1],
+                  delay,
+                  ease: IMAGE_HOVER_EASE,
+                }
+              : { duration: 0.01 }
+          }
+          onAnimationComplete={() => {
+            if (inView) setVeilCleared(true);
           }}
-          onAnimationComplete={() => setRevealed(true)}
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center origin-center will-change-transform"
         >
           <svg
-            viewBox="0 0 100 100"
+            viewBox="0 0 162 100"
             preserveAspectRatio="xMidYMid slice"
             className="w-full h-full overflow-visible"
           >
