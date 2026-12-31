@@ -1,9 +1,10 @@
 import * as React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import type { ProjectItem } from '@/types/portfolio';
 import { Reveal } from '@/components/animations/Reveal';
+import { BlobImageReveal } from '@/components/animations/BlobImageReveal';
+import { OriginTrackLink } from '@/components/navigation/OriginTrackLink';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -13,45 +14,52 @@ interface ProjectCardProps {
 /**
  * Reference-matched project card:
  * #F4F4F5 surface, rounded-16px container, top title + uppercase monospace category,
- * 1.62:1 WebP showcase image with subtle hover scale, concise summary, and verified links.
+ * 1.62:1 WebP showcase image with BlobImageReveal scroll mask and 1.04x smooth hover zoom.
  */
 export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
-    <Reveal delay={index * 0.06}>
-      <article className="group bg-[#f4f4f5] rounded-[16px] py-5 px-2 flex flex-col gap-5 transition-colors duration-300 hover:bg-[#ededf0]">
+    <Reveal delay={(index % 2) * 0.1}>
+      <article className="group bg-[#f4f4f5] rounded-[16px] py-5 px-2 flex flex-col gap-5 transition-colors duration-300 hover:bg-[#ededf0] active:scale-[0.992]">
         {/* Card Header: row on desktop, column stack on mobile (< 810px) matching reference */}
         <div className="px-4 flex flex-col min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between gap-1.5 min-[810px]:gap-4">
           <h3 className="font-sans text-[20px] font-medium leading-[26px] tracking-[-0.01em] text-[#18181b]">
-            <Link
+            <OriginTrackLink
               href={`/projects/${project.slug}`}
-              className="hover:text-[#2563eb] transition-colors focus-visible:outline-none focus-visible:underline"
+              storageKey="projects_origin"
+              className="hover:text-[#2563eb] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
             >
               {project.title}
-            </Link>
+            </OriginTrackLink>
           </h3>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#52525b] shrink-0">
             {project.category}
           </span>
         </div>
 
-        {/* Project Showcase Image (1.62:1 aspect ratio) */}
-        <Link
+        {/* Project Showcase Image (1.62:1 aspect ratio) with Blob Reveal & 1.04 Hover Zoom */}
+        <OriginTrackLink
           href={`/projects/${project.slug}`}
+          storageKey="projects_origin"
           aria-label={`Inspect ${project.title} case study`}
-          className="relative block mx-2 aspect-[1.62] rounded-[12px] overflow-hidden bg-[#e4e4e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
+          className="relative block mx-2 aspect-[1.62] rounded-[10px] overflow-hidden bg-[#e4e4e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
         >
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 809px) calc(100vw - 48px), 574px"
-            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-          />
+          <BlobImageReveal className="w-full h-full" delay={(index % 2) * 0.08}>
+            <div className="relative w-full h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(max-width: 809px) calc(100vw - 48px), 574px"
+                className="object-cover"
+              />
+            </div>
+          </BlobImageReveal>
+
           <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[8px] bg-[#18181b]/85 backdrop-blur-sm text-white font-mono text-[11px] font-medium px-2.5 py-1.5 opacity-0 translate-y-1.5 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
             Case study
             <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
           </span>
-        </Link>
+        </OriginTrackLink>
 
         {/* Summary & Verified Links */}
         <div className="px-4 flex flex-col gap-3.5">
