@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Mail } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/site';
 import { ActionButton } from '@/components/ui/ActionButton';
-import { Reveal } from '@/components/animations/Reveal';
 
 const SECTION_LINKS = [
   { label: 'PROJECTS', href: '/#projects' },
@@ -45,28 +44,26 @@ export function Footer() {
 
       <div className="relative z-10 max-w-[1200px] w-full mx-auto flex flex-col gap-12 sm:gap-16 md:gap-[96px]">
         {/* Top Centered CTA */}
-        <Reveal>
-          <div className="flex flex-col items-center text-center gap-7">
-            <h2 className="ref-display-h1 text-[34px] sm:text-[44px] md:text-[56px] text-white max-w-[590px]">
-              Have a project in mind? Let&apos;s talk
-            </h2>
-            <ActionButton
-              href="/contact"
-              variant="light"
-              size="lg"
-              icon={<Mail className="w-4 h-4 text-[#18181b]" aria-hidden="true" />}
-            >
-              Get in touch
-            </ActionButton>
-          </div>
-        </Reveal>
+        <div className="flex flex-col items-center text-center gap-7">
+          <h2 className="ref-display-h1 text-[34px] sm:text-[44px] md:text-[56px] text-white max-w-[590px]">
+            Have a project in mind? Let&apos;s talk
+          </h2>
+          <ActionButton
+            href="/contact"
+            variant="light"
+            size="lg"
+            icon={<Mail className="w-4 h-4 text-[#18181b]" aria-hidden="true" />}
+          >
+            Get in touch
+          </ActionButton>
+        </div>
 
-        {/* Bottom Identity & Link Columns positioned cleanly in mid-footer above glow peak */}
+        {/* Bottom Identity & Link Columns matching reference hover dim (#ffffff -> #a1a1aa over 200ms) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           <div className="md:col-span-5 flex flex-col items-start gap-4">
             <Link
               href="/"
-              className="ref-display-h1 text-[42px] md:text-[56px] text-white hover:opacity-90 transition-opacity"
+              className="ref-display-h1 text-[42px] md:text-[56px] text-white hover:text-[#a1a1aa] active:text-[#a1a1aa] transition-colors duration-200 ease-[cubic-bezier(0.44,0,0.56,1)]"
             >
               {SITE_CONFIG.shortName}
             </Link>
@@ -89,7 +86,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white/95 hover:text-white transition-colors"
+                      className="inline-block font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white hover:text-[#a1a1aa] active:text-[#a1a1aa] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.44,0,0.56,1)]"
                     >
                       {item.label}
                     </Link>
@@ -107,7 +104,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white/95 hover:text-white transition-colors"
+                      className="inline-block font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white hover:text-[#a1a1aa] active:text-[#a1a1aa] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.44,0,0.56,1)]"
                     >
                       {item.label}
                     </Link>
@@ -124,7 +121,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="font-mono text-[13px] font-semibold uppercase tracking-[0.02em] text-white/95 hover:text-white transition-colors sm:whitespace-nowrap"
+                    className="inline-block font-mono text-[13px] font-semibold uppercase tracking-[0.02em] text-white hover:text-[#a1a1aa] active:text-[#a1a1aa] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.44,0,0.56,1)] sm:whitespace-nowrap"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -134,7 +131,7 @@ export function Footer() {
                     href={SITE_CONFIG.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white/95 hover:text-white transition-colors"
+                    className="inline-block font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white hover:text-[#a1a1aa] active:text-[#a1a1aa] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.44,0,0.56,1)]"
                   >
                     GITHUB
                   </a>
@@ -144,7 +141,7 @@ export function Footer() {
                     href={SITE_CONFIG.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white/95 hover:text-white transition-colors"
+                    className="inline-block font-mono text-[13px] font-semibold uppercase tracking-[0.03em] text-white hover:text-[#a1a1aa] active:text-[#a1a1aa] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.44,0,0.56,1)]"
                   >
                     LINKEDIN
                   </a>
