@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { REF_SPRING, REF_VIEWPORT } from '@/lib/motion';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -10,8 +11,11 @@ interface RevealProps {
   className?: string;
 }
 
-/** Smooth scroll-triggered entrance matching the Framer reference (y: 28 -> 0). */
-export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) {
+/**
+ * Scroll-triggered entrance matching the Framer reference:
+ * opacity 0 -> 1, y 32 -> 0 with spring(duration: 1.2, bounce: 0).
+ */
+export function Reveal({ children, delay = 0, y = 32, className }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -22,12 +26,8 @@ export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) 
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{
-        duration: 0.55,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      viewport={REF_VIEWPORT}
+      transition={{ ...REF_SPRING, delay }}
       className={className}
     >
       {children}
