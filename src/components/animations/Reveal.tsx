@@ -26,7 +26,7 @@ export function Reveal({ children, delay = 0, y = 32, className }: RevealProps) 
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={REF_VIEWPORT}
+      viewport={{ ...REF_VIEWPORT, amount: 0.06 }}
       transition={{ ...REF_SPRING, delay }}
       className={className}
     >
