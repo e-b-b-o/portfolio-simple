@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Check, ExternalLink, Github } from 'lucide-react';
+import { Check, ExternalLink, Github } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
 import { ActionButton } from '@/components/ui/ActionButton';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { Reveal } from '@/components/animations/Reveal';
+import { BlobImageReveal } from '@/components/animations/BlobImageReveal';
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -43,17 +45,15 @@ export default async function ProjectDetailPage({
     <div className="bg-white pt-28 md:pt-36 pb-24 px-4 md:px-5">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Sticky Left Column matching reference case-study detail layout */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-6">
-          <Link
-            href="/projects"
-            aria-label="Back to all projects"
-            className="w-10 h-10 rounded-[10px] bg-[#f4f4f5] border border-[#e4e4e7] flex items-center justify-center text-[#18181b] hover:bg-[#e4e4e7] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          </Link>
+        <aside className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-6">
+          <SmartBackButton
+            fallbackHref="/projects"
+            storageKey="projects_origin"
+            label="Back to projects"
+          />
 
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#71717a]">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#52525b]">
               {project.category}
             </span>
             <h1 className="ref-service-title text-[28px] sm:text-[32px] text-[#18181b]">
@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({
 
           <div className="grid grid-cols-2 gap-4 pt-5 border-t border-[#e4e4e7]">
             <div className="flex flex-col gap-1">
-              <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#71717a]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#52525b]">
                 Role
               </span>
               <span className="font-sans text-[14px] font-medium text-[#18181b]">
@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#71717a]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#52525b]">
                 Status
               </span>
               <span className="font-sans text-[14px] font-medium text-[#18181b]">
@@ -105,89 +105,101 @@ export default async function ProjectDetailPage({
           </div>
         </aside>
 
-        {/* Right Column Showcase & Engineering Breakdown */}
+        {/* Right Column Showcase & Engineering Breakdown scrolling next to sticky sidebar */}
         <div className="lg:col-span-8 flex flex-col gap-10">
           <div className="relative w-full aspect-[1.62] rounded-[16px] overflow-hidden bg-[#f4f4f5] border border-[#e4e4e7]">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 780px"
-              className="object-cover"
-            />
+            <BlobImageReveal className="w-full h-full">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 780px"
+                className="object-cover"
+              />
+            </BlobImageReveal>
           </div>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
-              The problem
-            </h2>
-            <p className="font-sans text-[16px] leading-[1.65] text-[#3f3f46]">
-              {project.caseDetail.problem}
-            </p>
-          </section>
+          <Reveal>
+            <section className="flex flex-col gap-3">
+              <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
+                The problem
+              </h2>
+              <p className="font-sans text-[16px] leading-[1.65] text-[#3f3f46]">
+                {project.caseDetail.problem}
+              </p>
+            </section>
+          </Reveal>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
-              What I built
-            </h2>
-            <p className="font-sans text-[16px] leading-[1.65] text-[#3f3f46]">
-              {project.caseDetail.whatIBuilt}
-            </p>
-          </section>
+          <Reveal>
+            <section className="flex flex-col gap-3">
+              <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
+                What I built
+              </h2>
+              <p className="font-sans text-[16px] leading-[1.65] text-[#3f3f46]">
+                {project.caseDetail.whatIBuilt}
+              </p>
+            </section>
+          </Reveal>
 
-          <section className="flex flex-col gap-4">
-            <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
-              Key features &amp; implementation
-            </h2>
-            <ul className="grid grid-cols-1 gap-3">
-              {project.features.map((feat) => (
-                <li
-                  key={feat}
-                  className="bg-[#f4f4f5] rounded-[12px] p-4 flex items-start gap-3 font-sans text-[15px] leading-[1.55] text-[#18181b]"
-                >
-                  <Check className="w-4 h-4 text-[#2563eb] mt-1 shrink-0" aria-hidden="true" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Reveal>
+            <section className="flex flex-col gap-4">
+              <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
+                Key features &amp; implementation
+              </h2>
+              <ul className="grid grid-cols-1 gap-3">
+                {project.features.map((feat) => (
+                  <li
+                    key={feat}
+                    className="bg-[#f4f4f5] rounded-[12px] p-4 flex items-start gap-3 font-sans text-[15px] leading-[1.55] text-[#18181b]"
+                  >
+                    <Check className="w-4 h-4 text-[#2563eb] mt-1 shrink-0" aria-hidden="true" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
 
-          <section className="flex flex-col gap-4">
-            <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
-              Engineering highlights
-            </h2>
-            <ul className="flex flex-col gap-2.5">
-              {project.caseDetail.engineeringHighlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 font-sans text-[15px] leading-[1.6] text-[#3f3f46]"
-                >
+          <Reveal>
+            <section className="flex flex-col gap-4">
+              <h2 className="ref-service-title text-[24px] sm:text-[28px] text-[#18181b]">
+                Engineering highlights
+              </h2>
+              <ul className="flex flex-col gap-2.5">
+                {project.caseDetail.engineeringHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 font-sans text-[15px] leading-[1.6] text-[#3f3f46]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2 shrink-0"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section className="flex flex-col gap-3 pt-4 border-t border-[#e4e4e7]">
+              <h2 className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#52525b]">
+                Technologies used
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
                   <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2 shrink-0"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="flex flex-col gap-3 pt-4 border-t border-[#e4e4e7]">
-            <h2 className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#71717a]">
-              Technologies used
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="font-mono text-[12px] font-medium text-[#18181b] bg-[#f4f4f5] border border-[#e4e4e7] rounded-[8px] px-3 py-1"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </section>
+                    key={tech}
+                    className="font-mono text-[12px] font-medium text-[#18181b] bg-[#f4f4f5] border border-[#e4e4e7] rounded-[8px] px-3 py-1"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+          </Reveal>
         </div>
       </div>
     </div>
