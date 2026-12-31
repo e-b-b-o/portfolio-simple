@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/site';
 import { ContactForm } from '@/features/contact/ContactForm';
 import { FaqSection } from '@/features/faq/FaqSection';
-import { Reveal } from '@/components/animations/Reveal';
+import { PageSplitHeader } from '@/components/layout/PageSplitHeader';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -26,20 +26,16 @@ export default async function ContactPage({
 
   return (
     <>
-      <div className="bg-white pt-28 md:pt-36 pb-16 px-4 md:px-5">
-        <div className="max-w-[1200px] mx-auto flex flex-col gap-12">
-          <Reveal>
-            <h1 className="ref-display-h1 text-[40px] sm:text-[48px] md:text-[56px] text-[#18181b]">
-              Let&apos;s <span className="text-[#71717a]">talk.</span>
-            </h1>
-          </Reveal>
+      <div className="bg-[#f4f4f5] pt-28 min-[810px]:pt-[160px] pb-20 min-[810px]:pb-[120px] px-4 md:px-5">
+        <div className="max-w-[1200px] mx-auto flex flex-col gap-12 min-[810px]:gap-[72px]">
+          <PageSplitHeader primary="Let's" muted="talk." />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Info Column matching reference /contact */}
-            <Reveal className="lg:col-span-5 flex flex-col gap-8">
+            <div className="lg:col-span-5 flex flex-col gap-8">
               <div className="flex flex-col gap-3">
                 <h2 className="font-sans text-[22px] font-medium text-[#18181b]">Hello</h2>
-                <p className="font-mono text-[12px] leading-[1.7] uppercase tracking-[0.03em] text-[#52525b]">
+                <p className="font-mono text-[13px] leading-[1.7] uppercase tracking-[0.02em] text-[#52525b]">
                   Tell me about your application, technical goals, or engineering role. I am open
                   to discussing full-stack projects, AI/RAG workflows, and team opportunities.
                 </p>
@@ -71,7 +67,7 @@ export default async function ContactPage({
                   href={SITE_CONFIG.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase px-3.5 py-2 rounded-[8px] bg-[#f4f4f5] border border-[#e4e4e7] text-[#18181b] hover:bg-[#e4e4e7] active:scale-[0.96] transition-all"
+                  className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase px-3.5 py-2.5 rounded-[10px] bg-white border border-[#e4e4e7]/80 text-[#18181b] hover:bg-[#fafafa] active:scale-[0.96] transition-all"
                 >
                   <Github className="w-3.5 h-3.5" aria-hidden="true" />
                   GitHub
@@ -80,7 +76,7 @@ export default async function ContactPage({
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase px-3.5 py-2 rounded-[8px] bg-[#f4f4f5] border border-[#e4e4e7] text-[#18181b] hover:bg-[#e4e4e7] active:scale-[0.96] transition-all"
+                  className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase px-3.5 py-2.5 rounded-[10px] bg-white border border-[#e4e4e7]/80 text-[#18181b] hover:bg-[#fafafa] active:scale-[0.96] transition-all"
                 >
                   <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
                   LinkedIn
@@ -95,7 +91,7 @@ export default async function ContactPage({
                   {NEXT_STEPS.map((step) => (
                     <div
                       key={step.num}
-                      className="bg-[#f4f4f5] rounded-[10px] px-4 py-2.5 flex items-center gap-3"
+                      className="bg-white rounded-[10px] px-4 py-2.5 flex items-center gap-3"
                     >
                       <span className="font-mono text-[11px] font-semibold text-[#52525b]">
                         {step.num}
@@ -107,12 +103,12 @@ export default async function ContactPage({
                   ))}
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            {/* Right Interactive Contact Form */}
-            <Reveal delay={0.08} className="lg:col-span-7">
+            {/* Right Interactive Contact Form on crisp white card matching reference /contact */}
+            <div className="lg:col-span-7">
               <ContactForm initialService={service} />
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

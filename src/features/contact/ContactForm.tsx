@@ -86,7 +86,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
   };
 
   return (
-    <div className="bg-[#f4f4f5] rounded-[18px] border border-[#e4e4e7] p-6 sm:p-8">
+    <div className="bg-white rounded-[18px] p-6 sm:p-8 shadow-sm border border-[#e4e4e7]/60">
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
@@ -105,7 +105,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
-              className="h-11 rounded-[10px] bg-white border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] placeholder:text-[#a1a1aa] focus:outline-none focus:ring-2 focus:ring-[#18181b]"
+              className="h-11 rounded-[10px] bg-[#fafafa] border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] placeholder:text-[#a1a1aa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#18181b]"
             />
           </div>
 
@@ -125,7 +125,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="h-11 rounded-[10px] bg-white border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] placeholder:text-[#a1a1aa] focus:outline-none focus:ring-2 focus:ring-[#18181b]"
+              className="h-11 rounded-[10px] bg-[#fafafa] border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] placeholder:text-[#a1a1aa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#18181b]"
             />
           </div>
         </div>
@@ -143,7 +143,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
               name="topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="h-11 rounded-[10px] bg-white border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] focus:outline-none focus:ring-2 focus:ring-[#18181b]"
+              className="h-11 rounded-[10px] bg-[#fafafa] border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#18181b]"
             >
               {INQUIRY_TOPICS.map((item) => (
                 <option key={item} value={item}>
@@ -165,7 +165,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
               name="timeline"
               value={timeline}
               onChange={(e) => setTimeline(e.target.value)}
-              className="h-11 rounded-[10px] bg-white border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] focus:outline-none focus:ring-2 focus:ring-[#18181b]"
+              className="h-11 rounded-[10px] bg-[#fafafa] border border-[#e4e4e7] px-3.5 font-sans text-[14px] text-[#18181b] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#18181b]"
             >
               {TIMELINE_OPTIONS.map((item) => (
                 <option key={item} value={item}>
@@ -191,7 +191,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Share your requirements, core features, technical context, and goals..."
-            className="rounded-[10px] bg-white border border-[#e4e4e7] p-3.5 font-sans text-[14px] text-[#18181b] placeholder:text-[#a1a1aa] focus:outline-none focus:ring-2 focus:ring-[#18181b] resize-y"
+            className="rounded-[10px] bg-[#fafafa] border border-[#e4e4e7] p-3.5 font-sans text-[14px] text-[#18181b] placeholder:text-[#a1a1aa] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#18181b] resize-y"
           />
         </div>
 
