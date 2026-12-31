@@ -1,0 +1,158 @@
+'use client';
+
+import * as React from 'react';
+
+/**
+ * Reproduces the reference's lightweight desktop wheel smoothing:
+ * - Exponential lerp decay (C = 0.10, matching intensity = 50% in reference)
+ * - Automatically disabled on mobile/touch viewports (< 768px) and reduced-motion
+ * - Yields immediately on inner scrollable elements, touchstart, and browser popstate
+ *   so native browser Back scroll restoration works cleanly without lag or drift.
+ */
+export function SmoothScroll() {
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const isMobileOrTouch = () =>
+      window.matchMedia('(max-width: 767px)').matches ||
+      window.matchMedia('(pointer: coarse)').matches;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches || isMobileOrTouch()) return;
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId = 0;
+    let lastTime = 0;
+    const decay = 0.1; // Matches intensity=50 in reference smooth scroll
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+    };
+
+    const tick = (now: number) => {
+      if (reducedMotion.matches || isMobileOrTouch()) {
+        stopLoop();
+        return;
+      }
+      const dt = lastTime ? Math.min(0.05, Math.max(0, (now - lastTime) / 1000)) : 1 / 60;
+      lastTime = now;
+
+      const alpha = 1 - Math.exp(-decay * 60 * dt);
+      currentY += (targetY - currentY) * alpha;
+
+      if (Math.abs(targetY - currentY) < 0.4) {
+        window.scrollTo({ top: targetY, behavior: 'instant' });
+        rafId = 0;
+        lastTime = 0;
+        currentY = targetY;
+        return;
+      }
+
+      window.scrollTo({ top: currentY, behavior: 'instant' });
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const hasInnerScroll = (path: EventTarget[], deltaY: number): boolean => {
+      for (const node of path) {
+        if (!(node instanceof HTMLElement)) continue;
+        if (node === document.documentElement || node === document.body) break;
+        const maxScroll = node.scrollHeight - node.clientHeight;
+        if (maxScroll < 1) continue;
+        const style = getComputedStyle(node);
+        if (/^(auto|scroll|overlay)$/.test(style.overflowY)) {
+          const canDown = deltaY > 0 && node.scrollTop < maxScroll - 1;
+          const canUp = deltaY < 0 && node.scrollTop > 1;
+          if (canDown || canUp) return true;
+        }
+      }
+      return false;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (reducedMotion.matches || isMobileOrTouch() || e.ctrlKey || e.metaKey) return;
+      if (hasInnerScroll(e.composedPath(), e.deltaY)) return;
+
+      e.preventDefault();
+      const lineMultiplier =
+        e.deltaMode === WheelEvent.DOM_DELTA_LINE
+          ? 16
+          : e.deltaMode === WheelEvent.DOM_DELTA_PAGE
+            ? window.innerHeight
+            : 1;
+
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY * lineMultiplier));
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onScrollSync = () => {
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    };
+
+    const onAnchorClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
+      const target = e.target as HTMLElement | null;
+      const link = target?.closest('a[href*="#"]') as HTMLAnchorElement | null;
+      if (!link) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname === window.location.pathname && url.hash) {
+        const el = document.getElementById(url.hash.slice(1));
+        if (el) {
+          e.preventDefault();
+          window.history.pushState(null, '', url.hash);
+          const maxScroll = Math.max(
+            0,
+            document.documentElement.scrollHeight - window.innerHeight
+          );
+          const offset = 84;
+          targetY = Math.max(
+            0,
+            Math.min(maxScroll, el.getBoundingClientRect().top + window.scrollY - offset)
+          );
+          currentY = window.scrollY;
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('scroll', onScrollSync, { passive: true });
+    window.addEventListener('popstate', stopLoop);
+    window.addEventListener('touchstart', stopLoop, { passive: true });
+    document.addEventListener('click', onAnchorClick);
+    reducedMotion.addEventListener('change', stopLoop);
+
+    return () => {
+      stopLoop();
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', onScrollSync);
+      window.removeEventListener('popstate', stopLoop);
+      window.removeEventListener('touchstart', stopLoop);
+      document.removeEventListener('click', onAnchorClick);
+      reducedMotion.removeEventListener('change', stopLoop);
+    };
+  }, []);
+
+  return null;
+}
