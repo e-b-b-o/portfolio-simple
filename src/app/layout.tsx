@@ -4,6 +4,8 @@ import './globals.css';
 import { SITE_CONFIG } from '@/data/site';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { SmoothScroll } from '@/components/animations/SmoothScroll';
+import { PageTransition } from '@/components/animations/PageTransition';
 
 const generalSans = localFont({
   src: [
@@ -130,8 +132,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <SmoothScroll />
         <Navbar />
-        <main id="main-content">{children}</main>
+        <main id="main-content">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
       </body>
     </html>

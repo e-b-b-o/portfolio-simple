@@ -29,12 +29,23 @@ export function Navbar() {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setMobileOpen(false);
     if (href.startsWith('/#') && pathname === '/') {
+      const desktopSmoothActive =
+        !prefersReduced &&
+        window.matchMedia('(min-width: 768px)').matches &&
+        !window.matchMedia('(pointer: coarse)').matches;
+      if (desktopSmoothActive) {
+        // Defer to SmoothScroll's desktop exponential lerp anchor handler
+        return;
+      }
+
       const id = href.slice(2);
       const target = document.getElementById(id);
       if (target) {
         e.preventDefault();
         window.history.pushState(null, '', `/#${id}`);
-        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
       }
     }
   };
@@ -105,7 +116,7 @@ export function Navbar() {
                   onClick={(e) => handleLinkClick(e, item.href)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'font-mono text-[13px] font-semibold uppercase tracking-[0.02em] whitespace-nowrap transition-colors duration-150 rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                    'font-mono text-[13px] font-semibold uppercase tracking-[0.02em] whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.44,0,0.56,1)] rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
                     active ? 'text-white' : 'text-[#e4e4e7]/85 hover:text-white'
                   )}
                 >
