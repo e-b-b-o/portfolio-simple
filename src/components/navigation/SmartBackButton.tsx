@@ -54,7 +54,7 @@ export function SmartBackButton({
       type="button"
       onClick={handleBack}
       aria-label={label}
-      className="w-10 h-10 rounded-[10px] bg-[#f4f4f5] border border-[#e4e4e7] flex items-center justify-center text-[#18181b] hover:bg-[#e4e4e7] active:scale-[0.95] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181b]"
+      className="w-10 h-10 rounded-[10px] bg-white border border-[#e4e4e7]/80 flex items-center justify-center text-[#18181b] hover:bg-[#fafafa] active:scale-[0.95] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181b]"
     >
       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
     </button>
