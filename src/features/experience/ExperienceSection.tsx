@@ -15,14 +15,16 @@ export function ExperienceSection() {
       className="bg-[#f4f4f5] py-20 md:py-24 xl:py-[120px] px-4 md:px-5 border-t border-[#e4e4e7]/70"
     >
       <div className="max-w-[1200px] mx-auto flex flex-col gap-10 md:gap-12">
-        <SectionHeader
-          eyebrow="Experience"
-          headingPrimary="Engineering work"
-          headingMuted="in practice."
-          description="Practical full-stack product delivery through my Software Engineering internship at Adama Smart City (ASTO) and ongoing academic training at ASTU."
-          ctaLabel="View full resume"
-          ctaHref="/resume"
-        />
+        <Reveal>
+          <SectionHeader
+            eyebrow="Experience"
+            headingPrimary="Engineering work"
+            headingMuted="in practice."
+            description="Practical full-stack product delivery through my Software Engineering internship at Adama Smart City (ASTO) and ongoing academic training at ASTU."
+            ctaLabel="View full resume"
+            ctaHref="/resume"
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {EXPERIENCE_ENTRIES.map((entry, idx) => {
