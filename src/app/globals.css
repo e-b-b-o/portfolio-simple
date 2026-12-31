@@ -16,7 +16,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   overflow-x: clip;
   background-color: #000000;
 }
@@ -80,11 +80,11 @@ section[id] {
 }
 
 .hero-title-fade {
-  background-image: radial-gradient(
-    92% 72% at 50% 34%,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.92) 44%,
-    rgba(255, 255, 255, 0.16) 80%,
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(232, 242, 252, 0.36) 52%,
+    rgba(164, 198, 226, 0.12) 86%,
     rgba(0, 0, 0, 0) 100%
   );
   -webkit-background-clip: text;
