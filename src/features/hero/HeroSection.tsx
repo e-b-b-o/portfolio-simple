@@ -9,12 +9,12 @@ import { ActionButton } from '@/components/ui/ActionButton';
 
 /**
  * Reference-faithful dark atmospheric Hero:
- * - Matches exact desktop (900px) & mobile (844px) spacing where the tagline + buttons sit
- *   centered below the name rather than pushed to the bottom edge.
- * - Entrance reproduces Framer's spring (y: 32 -> 0, perspective: 1200, duration: 1.2, delay: 0/0.2).
- * - Scroll-linked Name animation reproduces reference parallax (speed 70% -> +30% downward offset),
- *   3D backward tilt (rotateX: 0 -> -90deg), scale (1 -> 1.2), and opacity (1 -> 0.4), reversing smoothly
- *   on upward scroll across both desktop and mobile.
+ * - Fills the full viewport (100svh) across every desktop, tablet, and mobile resolution
+ * - Proportionally scales the display name with viewport width (~22.8vw desktop, ~28.5vw mobile)
+ *   matching reference dimensions at 320, 390, 768, 1280, 1440, and 1920px
+ * - Matches exact reference supporting tagline typography (28px desktop / 20px mobile, -0.06em tracking)
+ *   and dual button proportions (140x36px, 14px font-medium, 16px gap)
+ * - Reproduces Framer's reversible scroll-linked 3D parallax name transform
  */
 export function HeroSection() {
   const heroRef = React.useRef<HTMLElement>(null);
@@ -35,7 +35,7 @@ export function HeroSection() {
   return (
     <header
       ref={heroRef}
-      className="relative flex flex-col items-center justify-start min-h-[680px] h-[100svh] max-h-[960px] w-full overflow-hidden bg-black text-white pt-[168px] sm:pt-[150px] md:pt-[124px] pb-20 md:pb-[120px] px-4 md:px-5"
+      className="relative flex flex-col items-center justify-between min-h-[640px] h-[100svh] w-full overflow-hidden bg-black text-white pt-[18vh] min-[380px]:pt-[20vh] min-[768px]:pt-[31vh] min-[810px]:pt-[12vh] min-[1440px]:pt-[13.5vh] pb-[32vh] min-[380px]:pb-[36vh] min-[768px]:pb-[28vh] min-[810px]:pb-[24.5vh] min-[1920px]:pb-[26.5vh] px-4 md:px-5"
     >
       {/* Top Atmospheric Radial Dome */}
       <div
@@ -62,14 +62,14 @@ export function HeroSection() {
                 transformOrigin: '50% 50%',
               }
         }
-        className="relative z-10 flex flex-col items-center justify-center w-full max-w-[960px] will-change-transform"
+        className="relative z-10 flex flex-col items-center justify-center w-full will-change-transform"
       >
         <motion.div
           initial={prefersReduced ? false : { opacity: 0.14, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={REF_SPRING}
         >
-          <h1 className="font-sans font-medium text-[clamp(96px,27.5vw,262px)] leading-[1.04] tracking-[-0.06em] text-center hero-title-fade select-none px-2">
+          <h1 className="font-sans font-medium text-[28.5vw] min-[768px]:text-[28vw] min-[1024px]:text-[22.8vw] leading-[1.04] tracking-[-0.06em] text-center hero-title-fade select-none px-2 whitespace-nowrap">
             {SITE_CONFIG.shortName}
             <span className="sr-only">
               {' '}
@@ -79,22 +79,23 @@ export function HeroSection() {
         </motion.div>
       </motion.div>
 
-      {/* Positioning Tagline & Dual CTAs positioned cleanly at reference desktop/mobile y-offsets */}
+      {/* Positioning Tagline & Dual CTAs */}
       <motion.div
         initial={prefersReduced ? false : { opacity: 0.14, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...REF_SPRING, delay: 0.2 }}
-        className="relative z-10 mt-[108px] sm:mt-[126px] md:mt-[154px] flex flex-col items-center text-center gap-6 max-w-[460px]"
+        className="relative z-10 flex flex-col items-center text-center gap-6 w-full max-w-[344px] min-[810px]:max-w-[560px]"
       >
-        <p className="font-mono text-[16px] sm:text-[18px] md:text-[20px] font-medium leading-[1.45] tracking-[-0.02em] text-white/95">
+        <p className="font-mono text-[20px] min-[810px]:text-[28px] font-medium leading-[1.3] tracking-[-0.06em] text-white">
           Full-stack developer building modern, AI-powered web applications
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <div className="flex flex-nowrap items-center justify-center gap-2.5 min-[360px]:gap-4">
           <ActionButton
             href="/contact"
             variant="light"
             size="md"
+            className="min-w-0 min-[360px]:min-w-[140px] px-3 min-[360px]:px-4 text-[13px] min-[360px]:text-[14px]"
             icon={<Mail className="w-3.5 h-3.5 text-[#18181b]" aria-hidden="true" />}
           >
             Get in touch
@@ -103,6 +104,7 @@ export function HeroSection() {
             href="/#projects"
             variant="ghost-dark"
             size="md"
+            className="min-w-0 min-[360px]:min-w-[140px] px-3 min-[360px]:px-4 text-[13px] min-[360px]:text-[14px]"
             icon={<Zap className="w-3.5 h-3.5 text-white" aria-hidden="true" />}
           >
             See my work
