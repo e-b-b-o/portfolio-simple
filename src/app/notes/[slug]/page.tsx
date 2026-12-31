@@ -35,7 +35,7 @@ export default async function NoteDetailPage({
   if (!note) notFound();
 
   return (
-    <article className="bg-white pt-28 md:pt-36 pb-24 px-4 md:px-5">
+    <article className="bg-[#f4f4f5] pt-28 min-[810px]:pt-[160px] pb-20 min-[810px]:pb-[120px] px-4 md:px-5">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <aside className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-5">
           <SmartBackButton
@@ -62,17 +62,19 @@ export default async function NoteDetailPage({
         </aside>
 
         <div className="lg:col-span-8 flex flex-col gap-8">
-          <div className="relative w-full aspect-[1.6] rounded-[16px] overflow-hidden bg-[#f4f4f5] border border-[#e4e4e7]">
-            <BlobImageReveal className="w-full h-full">
-              <Image
-                src={note.coverImage}
-                alt={note.coverAlt}
-                fill
-                priority
-                sizes="(max-width: 1023px) 100vw, 760px"
-                className="object-cover"
-              />
-            </BlobImageReveal>
+          <div className="relative w-full aspect-[1.6] rounded-[16px] overflow-hidden bg-white p-1.5 border border-[#e4e4e7]/70">
+            <div className="relative w-full h-full rounded-[12px] overflow-hidden bg-white">
+              <BlobImageReveal className="w-full h-full">
+                <Image
+                  src={note.coverImage}
+                  alt={note.coverAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 760px"
+                  className="object-cover"
+                />
+              </BlobImageReveal>
+            </div>
           </div>
 
           <Reveal>
