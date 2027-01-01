@@ -25,7 +25,7 @@ export function ServicesSection() {
             eyebrow="Services"
             headingPrimary="Three ways"
             headingMuted="I can help."
-            description="Tailored full-stack, AI, and backend engineering. Pricing depends on project scope—determined by requirements, complexity, features, and technical needs."
+            description="Full-stack, AI, and backend engineering. Pricing depends on project scope and technical requirements."
           />
         </Reveal>
 
