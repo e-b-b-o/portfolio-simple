@@ -96,14 +96,19 @@ export default function AboutPage() {
 
             <section className="flex flex-col gap-5">
               <h2 className="ref-service-title text-[26px] text-[#18181b]">How I work</h2>
-              <div className="flex flex-col gap-4">
+              <div className="divide-y divide-[#e4e4e7] border-y border-[#e4e4e7]">
                 {WORKING_PRINCIPLES.map((item, idx) => (
                   <Reveal key={item.title} delay={idx * 0.05}>
-                    <div className="bg-white rounded-[14px] p-6 flex flex-col gap-2">
-                      <h3 className="font-sans text-[18px] font-medium text-[#18181b]">
-                        {item.title}
-                      </h3>
-                      <p className="font-sans text-[14px] leading-[1.6] text-[#52525b]">
+                    <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                      <div className="sm:col-span-5 flex items-baseline gap-3">
+                        <span className="font-mono text-[11px] font-semibold text-[#2563eb] shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="font-sans text-[17px] font-medium text-[#18181b]">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="sm:col-span-7 font-sans text-[14px] leading-[1.6] text-[#52525b]">
                         {item.description}
                       </p>
                     </div>
@@ -137,30 +142,24 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* Tools & Stack matching reference white Tool tiles */}
-            <section className="flex flex-col gap-5">
+            {/* Tools & Stack in clean hairline rows without pill box clutter */}
+            <section className="flex flex-col gap-4">
               <h2 className="ref-service-title text-[26px] text-[#18181b]">
                 Technologies I work with
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {RESUME_DATA.skills.map((group, idx) => (
-                  <Reveal key={group.category} delay={(idx % 2) * 0.06}>
-                    <div className="h-full bg-white rounded-[14px] p-5 flex flex-col gap-3">
-                      <h3 className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#52525b]">
-                        {group.category}
-                      </h3>
-                      <div className="flex flex-wrap gap-1.5">
-                        {group.items.map((item) => (
-                          <span
-                            key={item}
-                            className="font-mono text-[12px] font-medium text-[#18181b] bg-[#f4f4f5] rounded-[6px] px-2.5 py-1"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Reveal>
+              <div className="divide-y divide-[#e4e4e7] border-y border-[#e4e4e7]">
+                {RESUME_DATA.skills.map((group) => (
+                  <div
+                    key={group.category}
+                    className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
+                  >
+                    <h3 className="sm:col-span-4 font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#52525b]">
+                      {group.category}
+                    </h3>
+                    <p className="sm:col-span-8 font-sans text-[14px] leading-[1.6] text-[#18181b]">
+                      {group.items.join(', ')}
+                    </p>
+                  </div>
                 ))}
               </div>
             </section>

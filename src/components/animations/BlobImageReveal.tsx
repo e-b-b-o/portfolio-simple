@@ -75,7 +75,7 @@ export function BlobImageReveal({ children, className, delay = 0 }: BlobImageRev
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.intersectionRatio >= 0.28) {
+          if (entry.intersectionRatio >= 0.18) {
             setInView(true);
           } else if (!entry.isIntersecting && entry.intersectionRatio === 0) {
             setInView(false);
@@ -83,7 +83,7 @@ export function BlobImageReveal({ children, className, delay = 0 }: BlobImageRev
           }
         }
       },
-      { threshold: [0, 0.28] }
+      { threshold: [0, 0.18] }
     );
 
     observer.observe(el);
@@ -103,7 +103,7 @@ export function BlobImageReveal({ children, className, delay = 0 }: BlobImageRev
         initial={{ scale: 1.07 }}
         animate={inView ? { scale: 1 } : { scale: 1.07 }}
         transition={{
-          duration: inView ? 1.12 : 0.01,
+          duration: inView ? 0.78 : 0.01,
           delay: inView ? delay : 0,
           ease: IMAGE_HOVER_EASE,
         }}
@@ -124,8 +124,8 @@ export function BlobImageReveal({ children, className, delay = 0 }: BlobImageRev
           transition={
             inView
               ? {
-                  duration: 1.05,
-                  times: [0, 0.34, 0.68, 1],
+                  duration: 0.72,
+                  times: [0, 0.32, 0.66, 1],
                   delay,
                   ease: IMAGE_HOVER_EASE,
                 }

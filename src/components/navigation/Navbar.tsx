@@ -44,7 +44,8 @@ export function Navbar() {
         e.preventDefault();
         window.history.pushState(null, '', `/#${id}`);
         requestAnimationFrame(() => {
-          target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+          const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY));
+          window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
         });
       }
     }

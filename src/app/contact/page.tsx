@@ -83,20 +83,20 @@ export default async function ContactPage({
                 </a>
               </div>
 
-              <div className="flex flex-col gap-2.5 pt-2">
+              <div className="flex flex-col gap-3 pt-2">
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#52525b]">
                   What happens next
                 </span>
-                <div className="flex flex-col gap-2">
+                <div className="divide-y divide-[#e4e4e7] border-y border-[#e4e4e7]">
                   {NEXT_STEPS.map((step) => (
                     <div
                       key={step.num}
-                      className="bg-white rounded-[10px] px-4 py-2.5 flex items-center gap-3"
+                      className="py-3 flex items-baseline gap-3"
                     >
-                      <span className="font-mono text-[11px] font-semibold text-[#52525b]">
+                      <span className="font-mono text-[11px] font-semibold text-[#2563eb] shrink-0">
                         {step.num}
                       </span>
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.02em] text-[#18181b]">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.02em] text-[#18181b] leading-[1.5]">
                         {step.text}
                       </span>
                     </div>

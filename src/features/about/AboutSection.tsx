@@ -89,18 +89,18 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          {/* Right Working Principles Grid matching reference Working With Me cards */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Right Working Principles in clean editorial hairline layout */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
             {WORKING_PRINCIPLES.map((item, idx) => (
-              <Reveal key={item.title} delay={(idx % 2) * 0.08}>
-                <div className="h-full bg-[#f4f4f5] rounded-[16px] p-5 sm:p-6 flex flex-col gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#52525b]">
+              <Reveal key={item.title} delay={(idx % 2) * 0.06}>
+                <div className="border-t border-[#e4e4e7] pt-4 flex flex-col gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2563eb]">
                     0{idx + 1}
                   </span>
-                  <h3 className="font-sans text-[17px] font-medium text-[#18181b]">
+                  <h3 className="font-sans text-[18px] font-medium text-[#18181b]">
                     {item.title}
                   </h3>
-                  <p className="font-sans text-[14px] leading-[1.55] text-[#52525b]">
+                  <p className="font-sans text-[14px] leading-[1.6] text-[#52525b]">
                     {item.description}
                   </p>
                 </div>
