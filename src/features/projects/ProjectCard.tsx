@@ -43,7 +43,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           aria-label={`Inspect ${project.title} case study`}
           className="relative block mx-2 aspect-[1.62] rounded-[10px] overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
         >
-          <BlobImageReveal className="w-full h-full" delay={(index % 2) * 0.08}>
+          <BlobImageReveal className="w-full h-full" delay={(index % 2) * 0.04}>
             <div className="relative w-full h-full transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
               <Image
                 src={project.image}
