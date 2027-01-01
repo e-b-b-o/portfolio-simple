@@ -25,7 +25,9 @@ export function SmoothScroll() {
     let targetY = window.scrollY;
     let rafId = 0;
     let lastTime = 0;
-    const decay = 0.1; // Matches intensity=50 in reference smooth scroll
+    const wheelDecay = 0.1; // Matches intensity=50 in reference smooth scroll
+    const anchorDecay = 0.16; // Brisk anchor travel settling flush at section start
+    let activeDecay = wheelDecay;
 
     const stopLoop = () => {
       if (rafId) {
@@ -33,6 +35,7 @@ export function SmoothScroll() {
         rafId = 0;
       }
       lastTime = 0;
+      activeDecay = wheelDecay;
       currentY = window.scrollY;
       targetY = window.scrollY;
     };
@@ -45,13 +48,14 @@ export function SmoothScroll() {
       const dt = lastTime ? Math.min(0.05, Math.max(0, (now - lastTime) / 1000)) : 1 / 60;
       lastTime = now;
 
-      const alpha = 1 - Math.exp(-decay * 60 * dt);
+      const alpha = 1 - Math.exp(-activeDecay * 60 * dt);
       currentY += (targetY - currentY) * alpha;
 
-      if (Math.abs(targetY - currentY) < 0.4) {
+      if (Math.abs(targetY - currentY) < 1.2) {
         window.scrollTo({ top: targetY, behavior: 'instant' });
         rafId = 0;
         lastTime = 0;
+        activeDecay = wheelDecay;
         currentY = targetY;
         return;
       }
@@ -97,6 +101,7 @@ export function SmoothScroll() {
         0,
         document.documentElement.scrollHeight - window.innerHeight
       );
+      activeDecay = wheelDecay;
       targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY * lineMultiplier));
 
       if (!rafId) {
@@ -126,11 +131,11 @@ export function SmoothScroll() {
             0,
             document.documentElement.scrollHeight - window.innerHeight
           );
-          const offset = 84;
           targetY = Math.max(
             0,
-            Math.min(maxScroll, el.getBoundingClientRect().top + window.scrollY - offset)
+            Math.min(maxScroll, Math.round(el.getBoundingClientRect().top + window.scrollY))
           );
+          activeDecay = anchorDecay;
           currentY = window.scrollY;
           if (!rafId) rafId = requestAnimationFrame(tick);
         }
@@ -142,7 +147,7 @@ export function SmoothScroll() {
     window.addEventListener('popstate', stopLoop);
     window.addEventListener('touchstart', stopLoop, { passive: true });
     window.addEventListener('resize', stopLoop, { passive: true });
-    document.addEventListener('click', onAnchorClick);
+    document.addEventListener('click', onAnchorClick, true);
     reducedMotion.addEventListener('change', stopLoop);
     mqSmallViewport.addEventListener('change', stopLoop);
     mqCoarsePointer.addEventListener('change', stopLoop);
@@ -154,7 +159,7 @@ export function SmoothScroll() {
       window.removeEventListener('popstate', stopLoop);
       window.removeEventListener('touchstart', stopLoop);
       window.removeEventListener('resize', stopLoop);
-      document.removeEventListener('click', onAnchorClick);
+      document.removeEventListener('click', onAnchorClick, true);
       reducedMotion.removeEventListener('change', stopLoop);
       mqSmallViewport.removeEventListener('change', stopLoop);
       mqCoarsePointer.removeEventListener('change', stopLoop);
